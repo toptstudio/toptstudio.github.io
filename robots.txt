@@ -4,3 +4,4 @@ Allow: /
 Sitemap: https://toptstudio.github.io/sitemap.xml
 Sitemap: https://toptstudio.github.io/Video-Frame-Extractor/sitemap.xml
 Sitemap: https://toptstudio.github.io/LanScanner/sitemap.xml
+Sitemap: https://toptstudio.github.io/CBI-Unlimited-Clipboard/sitemap.xml
