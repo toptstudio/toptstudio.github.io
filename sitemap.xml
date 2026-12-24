@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://toptstudio.github.io/</loc>
+    <loc>https://toptstudio.xyz</loc>
   </url>
   <url>
-    <loc>https://toptstudio.github.io/Video-Frame-Extractor/</loc>
+    <loc>https://vf.toptstudio.xyz</loc>
   </url>
   <url>
-    <loc>https://toptstudio.github.io/LanScanner/</loc>
+    <loc>https://lanscanner.toptstudio.xyz</loc>
   </url>
   <url>
-    <loc>https://toptstudio.github.io/CBI-Unlimited-Clipboard/</loc>
+    <loc>https://cbi.toptstudio.xyz</loc>
     <lastmod>2026-12-16</lastmod>
   </url>
 </urlset>
