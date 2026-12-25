@@ -463,12 +463,29 @@
       font-size: .875rem;
       line-height: 1.45;
     }
+    .footer-bottom {
+      grid-column: 1;
+      display: grid;
+      justify-items: start;
+      gap: 4px;
+      margin-top: 2px;
+    }
+    .footer-explore {
+      color: var(--accent);
+      font-weight: 650;
+      line-height: 1.45;
+      text-decoration: none;
+    }
+    .footer-explore:hover {
+      text-decoration: underline;
+      text-underline-offset: .25em;
+    }
     .footer-links {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       gap: 2px;
-      margin-top: 10px;
+      margin-top: 0;
     }
     .footer-links a {
       display: inline-flex;
@@ -541,7 +558,18 @@
       .project-grid, .values-grid { grid-template-columns: 1fr; }
       .project-card { min-height: 0; padding: 20px; }
       .value-card { min-height: 0; }
-      .footer-inner { align-items: flex-start; flex-direction: column; gap: 12px; }
+      .footer-inner {
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 12px;
+        row-gap: 10px;
+      }
+      .footer-copyright {
+        grid-column: 2;
+        grid-row: 1;
+      }
+      .footer-bottom {
+        grid-column: 1;
+      }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -778,14 +806,17 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <div class="footer-info">
-        <h2>Video to Frames</h2>
-        <p>In-browser video frame extractor</p>
+        <h2>Topt Studio</h2>
+        <p>Open-source Android and browser utilities.</p>
+      </div>
+      <p class="footer-copyright">© 2026 Topt Studio</p>
+      <div class="footer-bottom">
+        <a class="footer-explore" href="#projects">Explore tools</a>
         <div class="footer-links">
           <a href="https://github.com/toptstudio" rel="noopener noreferrer">GitHub</a>
           <a href="mailto:toptstudio@gmail.com">toptstudio@gmail.com</a>
         </div>
       </div>
-      <p class="footer-copyright">© 2026 Topt Studio</p>
     </div>
   </footer>
 
