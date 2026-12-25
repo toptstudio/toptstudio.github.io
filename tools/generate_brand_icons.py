@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Topt Studio PNG/WebP/ICO icons from the approved transparent master."""
+"""Generate the Topt Studio icon set from one approved transparent master."""
 from pathlib import Path
 from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,13 +27,10 @@ def main():
         png(images[n], FAVICONS / f"icon-{n}x{n}.png")
         webp(images[n], FAVICONS / f"icon-{n}x{n}.webp")
     png(images[150], FAVICONS / "mstile-150x150.png")
-    png(images[150], FAVICONS / "mstile-150x150-transparent.png")
     png(images[180], FAVICONS / "apple-touch-icon-transparent-180x180.png")
     tile = Image.new("RGBA", (180,180), (8,14,27,255))
     tile.alpha_composite(render(156), (12,12))
-    tile_rgb = tile.convert("RGB")
-    tile_rgb.save(FAVICONS / "apple-touch-icon.png", "PNG", optimize=True)
-    tile_rgb.save(FAVICONS / "apple-touch-icon-180x180-dark-tile.png", "PNG", optimize=True)
+    tile.convert("RGB").save(FAVICONS / "apple-touch-icon.png", "PNG", optimize=True)
     png(images[512], BRANDING / "toptstudio-logo-transparent.png")
     png(images[1024], BRANDING / "toptstudio-logo-transparent-1024.png")
     images[48].save(ROOT / "favicon.ico", "ICO", sizes=[(16,16),(32,32),(48,48)])
