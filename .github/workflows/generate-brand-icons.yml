@@ -4,7 +4,8 @@ on:
   push:
     branches: [NORMAL]
     paths:
-      - "assets/branding/toptstudio-mark.svg"
+      - ".brand-upload/**"
+      - "assets/branding/toptstudio-approved-master-512.webp"
       - "tools/generate_brand_icons.py"
       - ".github/workflows/generate-brand-icons.yml"
   workflow_dispatch:
@@ -24,18 +25,24 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install image libraries
-        run: python -m pip install --upgrade pillow cairosvg
-      - name: Generate icon package
+      - name: Install image library
+        run: python -m pip install --upgrade pillow
+      - name: Assemble approved master
+        run: |
+          if [ -d .brand-upload ]; then
+            cat .brand-upload/part-*.b64 | base64 --decode > assets/branding/toptstudio-approved-master-512.webp
+            rm -rf .brand-upload
+          fi
+      - name: Generate all icon sizes
         run: python tools/generate_brand_icons.py
       - name: Commit generated assets
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add favicon.ico favicon.svg favicons/ assets/branding/toptstudio-logo-transparent.png
+          git add -A
           if git diff --cached --quiet; then
             echo "Icon assets are already up to date."
             exit 0
           fi
-          git commit -m "Generate Topt Studio favicon assets"
+          git commit -m "Install approved Topt Studio PNG icon package"
           git push origin NORMAL
