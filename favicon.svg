@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512">
-  <title>Topt Studio</title>
-  <image x="0" y="0" width="512" height="512" href="/assets/branding/toptstudio-logo-transparent.png?v=approved-filled-left-20261225" xlink:href="/assets/branding/toptstudio-logo-transparent.png?v=approved-filled-left-20261225"/>
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="512" height="512" viewBox="0 0 512 512"
+     role="img" aria-labelledby="title">
+  <title id="title">Topt Studio</title>
+  <image x="0" y="0" width="512" height="512"
+         preserveAspectRatio="xMidYMid meet"
+         href="/assets/branding/toptstudio-logo-transparent-512.png?v=brand-pixel-system-20261225"
+         xlink:href="/assets/branding/toptstudio-logo-transparent-512.png?v=brand-pixel-system-20261225"/>
 </svg>
