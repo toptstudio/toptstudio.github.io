@@ -1,252 +1,313 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script src="https://quge5.com/88/tag.min.js" data-zone="319039" async data-cfasync="false"></script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Topt Studio</title>
-    <meta name="description" content="Privacy-first, open-source Android tools – crafted by Topt Studio.">
-    <meta name="keywords" content="toptstudio, topt studio, open source android, privacy tools">
-    <meta name="google-site-verification" content="ViTr8FLhE26he7eZkgC0wPBn3iAiixocOQ7C7f8VST4">
-    <link rel="icon" type="image/webp" sizes="16x16" href="favicons/favicon-16x16.webp">
-    <link rel="icon" type="image/webp" sizes="32x32" href="favicons/favicon-32x32.webp">
-    <link rel="icon" type="image/webp" sizes="48x48" href="favicons/favicon-48x48.webp">
-    <link rel="icon" type="image/webp" sizes="96x96" href="favicons/favicon-96x96.webp">
-    <link rel="icon" type="image/webp" sizes="192x192" href="favicons/icon-192x192.webp">
-    <link rel="icon" type="image/webp" sizes="512x512" href="favicons/icon-512x512.webp">
-    <link rel="apple-touch-icon" sizes="180x180" href="favicons/apple-touch-icon.png">
-    <meta name="msapplication-TileImage" content="favicons/mstile-150x150.png">
-    <style>
-        :root {
-            --bg: #fafafa;
-            --card-bg: #ffffff;
-            --text: #171717;
-            --muted: #525252;
-            --border: #e5e5e5;
-            --accent: #0284c7;
-            --accent-dim: #e0f2fe;
-            --shadow: rgba(0, 0, 0, 0.04);
-        }
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg: #0a0a0a;
-                --card-bg: #141414;
-                --text: #f5f5f5;
-                --muted: #a3a3a3;
-                --border: #262626;
-                --accent: #38bdf8;
-                --accent-dim: #0c4a6e;
-                --shadow: rgba(0, 0, 0, 0.4);
-            }
-        }
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-        body {
-            background-color: var(--bg);
-            color: var(--text);
-            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 2rem 1.5rem;
-            transition: background-color 0.3s, color 0.3s;
-        }
-        .container {
-            width: 100%;
-            max-width: 580px;
-            user-select: none;
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-        }
-        header {
-            margin-bottom: 2.5rem;
-            text-align: left;
-        }
-        .brand-row {
-            display: flex;
-            align-items: center;
-            gap: 1.25rem;
-            margin-bottom: 1rem;
-        }
-        .logo {
-            width: 56px;
-            height: 56px;
-            border-radius: 50%;
-            border: 2.5px solid var(--accent);
-            background-color: var(--card-bg);
-            box-shadow: 0 4px 12px var(--shadow);
-            object-fit: cover;
-            flex-shrink: 0;
-            transition: border-color 0.3s, box-shadow 0.3s;
-        }
-        .logo:hover {
-            border-color: color-mix(in srgb, var(--accent) 70%, white);
-            box-shadow: 0 6px 18px var(--shadow);
-        }
-        h1 {
-            font-size: 2.25rem;
-            font-weight: 800;
-            letter-spacing: -0.03em;
-        }
-        .description {
-            color: var(--muted);
-            font-size: 1.15rem;
-            line-height: 1.6;
-            margin-bottom: 1.5rem;
-        }
-        .badge-container {
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-        }
-        .badge {
-            font-size: 0.75rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            padding: 0.35rem 0.75rem;
-            border-radius: 100px;
-            background-color: #1e293b;
-            color: #ffffff;
-            border: none;
-        }
-        @media (prefers-color-scheme: dark) {
-            .badge {
-                background-color: #334155;
-                color: #ffffff;
-            }
-        }
-        .section-title {
-            font-size: 0.85rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--muted);
-            margin-bottom: 1rem;
-        }
-        .project-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            margin-bottom: 0;
-        }
-        .project-card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 1.25rem;
-            text-decoration: none;
-            color: inherit;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 8px var(--shadow);
-            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-        }
-        .project-card:hover {
-            transform: translateY(-2px);
-            border-color: var(--accent);
-            box-shadow: 0 6px 16px var(--shadow);
-        }
-        .project-info h2 {
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin-bottom: 0.25rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        .project-info p {
-            color: var(--muted);
-            font-size: 0.9rem;
-            line-height: 1.4;
-        }
-        .arrow-icon {
-            color: var(--muted);
-            font-size: 1.25rem;
-            transition: transform 0.2s, color 0.2s;
-        }
-        .project-card:hover .arrow-icon {
-            color: var(--accent);
-            transform: translateX(3px);
-        }
-        @media (max-width: 500px) {
-            body {
-                padding: 1.5rem 1rem;
-            }
-            h1 {
-                font-size: 1.8rem;
-            }
-            .description {
-                font-size: 1rem;
-            }
-            .brand-row {
-                gap: 0.75rem;
-            }
-            .logo {
-                width: 48px;
-                height: 48px;
-            }
-            .project-card {
-                padding: 1rem;
-            }
-            .project-info h2 {
-                font-size: 1rem;
-            }
-        }
-        @media (max-width: 380px) {
-            h1 {
-                font-size: 1.5rem;
-            }
-            .description {
-                font-size: 0.9rem;
-            }
-            .logo {
-                width: 40px;
-                height: 40px;
-            }
-        }
-        @supports not (color: color-mix(in srgb, red, blue)) {
-            .logo:hover {
-                border-color: var(--accent);
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Topt Studio | Open-Source Android &amp; Browser Tools</title>
+  <meta name="description" content="Explore Topt Studio's open-source Android and browser tools: a LAN scanner, Android file server, video frame extractor and clipboard utility.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://toptstudio.xyz/">
+  <meta name="theme-color" content="#0a0f1a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Topt Studio">
+  <meta property="og:title" content="Topt Studio | Open-Source Android &amp; Browser Tools">
+  <meta property="og:description" content="Practical Android and browser utilities built with open source, privacy and local-first workflows in mind.">
+  <meta property="og:url" content="https://toptstudio.xyz/">
+  <meta property="og:image" content="https://toptstudio.xyz/favicons/icon-192x192.webp">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Topt Studio | Open-Source Android &amp; Browser Tools">
+  <meta name="twitter:description" content="Explore Topt Studio's Android and browser utilities.">
+  <meta name="twitter:image" content="https://toptstudio.xyz/favicons/icon-192x192.webp">
+  <link rel="icon" type="image/webp" sizes="16x16" href="/favicons/favicon-16x16.webp">
+  <link rel="icon" type="image/webp" sizes="32x32" href="/favicons/favicon-32x32.webp">
+  <link rel="icon" type="image/webp" sizes="48x48" href="/favicons/favicon-48x48.webp">
+  <link rel="icon" type="image/webp" sizes="96x96" href="/favicons/favicon-96x96.webp">
+  <link rel="icon" type="image/webp" sizes="192x192" href="/favicons/icon-192x192.webp">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://toptstudio.xyz/#organization",
+        "name": "Topt Studio",
+        "url": "https://toptstudio.xyz/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://toptstudio.xyz/favicons/icon-192x192.webp"
+        },
+        "sameAs": [
+          "https://github.com/toptstudio"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://toptstudio.xyz/#website",
+        "url": "https://toptstudio.xyz/",
+        "name": "Topt Studio",
+        "publisher": {
+          "@id": "https://toptstudio.xyz/#organization"
+        },
+        "inLanguage": "en"
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-soft: #eef3f9;
+      --text: #152033;
+      --muted: #536176;
+      --line: #dce4ef;
+      --accent: #087fc2;
+      --accent-soft: #e1f2fc;
+      --shadow: 0 12px 36px rgba(16, 36, 64, .07);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0a0f1a;
+        --surface: #111a29;
+        --surface-soft: #182438;
+        --text: #edf4ff;
+        --muted: #b0bfd3;
+        --line: #28364a;
+        --accent: #5cc5ff;
+        --accent-soft: #153951;
+        --shadow: 0 12px 36px rgba(0, 0, 0, .22);
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+    .wrap { width: min(100% - 40px, 1040px); margin: 0 auto; }
+    .site-header { padding: 28px 0 18px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; }
+    .brand img { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--accent); object-fit: cover; }
+    .brand span { font-size: 1.1rem; font-weight: 800; letter-spacing: -.02em; }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+    nav a { color: var(--muted); font-size: .94rem; font-weight: 650; text-decoration: none; }
+    nav a:hover { color: var(--accent); }
+    .hero { padding: 76px 0 64px; }
+    .eyebrow { color: var(--accent); font-size: .78rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    h1 { max-width: 800px; margin: 12px 0 18px; font-size: clamp(2.2rem, 6vw, 4.15rem); line-height: 1.08; letter-spacing: -.055em; }
+    .hero-copy { max-width: 740px; margin: 0; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.25rem); }
+    .badges { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 25px; }
+    .badge { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: .78rem; font-weight: 750; }
+    section { padding: 38px 0; }
+    .section-head { max-width: 720px; margin-bottom: 22px; }
+    h2 { margin: 0 0 8px; font-size: clamp(1.55rem, 3vw, 2.1rem); line-height: 1.2; letter-spacing: -.035em; }
+    .section-intro { margin: 0; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .card { display: flex; flex-direction: column; min-height: 245px; padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); }
+    .card-label { margin: 0 0 8px; color: var(--accent); font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .card h3 { margin: 0 0 9px; font-size: 1.22rem; line-height: 1.3; }
+    .card p { margin: 0; color: var(--muted); }
+    .card-links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: auto; padding-top: 20px; font-size: .91rem; font-weight: 750; }
+    .card-links a { text-decoration: none; }
+    .card-links a:hover { text-decoration: underline; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .about-panel { padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface-soft); }
+    .about-panel h3 { margin: 0 0 8px; font-size: 1.1rem; }
+    .about-panel p { margin: 0; color: var(--muted); }
+    .faq { border-top: 1px solid var(--line); }
+    .faq-item { padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .faq-item h3 { margin: 0 0 5px; font-size: 1rem; }
+    .faq-item p { margin: 0; color: var(--muted); }
+    footer { margin-top: 36px; padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+    .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 28px, 1040px); }
+      .topbar { align-items: flex-start; flex-direction: column; gap: 14px; }
+      nav { gap: 15px; }
+      .hero { padding: 54px 0 40px; }
+      .grid, .about-grid { grid-template-columns: 1fr; }
+      .card { min-height: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <div class="brand-row">
-                <img src="favicons/favicon-96x96.webp" alt="Topt Studio logo" class="logo" width="96" height="96">
-                <h1>Topt Studio</h1>
-            </div>
-            <p class="description">
-                Crafting lightweight, open‑source utilities designed to put user privacy and data sovereignty first.
-            </p>
-            <div class="badge-container">
-                <span class="badge">No Trackers</span>
-                <span class="badge">FOSS</span>
-                <span class="badge">Android</span>
-            </div>
-        </header>
-        <main>
-            <p class="section-title">Featured Repositories</p>
-            <div class="project-grid">
-                <a href="https://github.com/toptstudio?tab=repositories" class="project-card" target="_blank" rel="noopener">
-                    <div class="project-info">
-                        <h2>Android Tools Repository</h2>
-                        <p>Explore our library of clean, zero-permission system utilities.</p>
-                    </div>
-                    <div class="arrow-icon">→</div>
-                </a>
-            </div>
-        </main>
+  <header class="site-header">
+    <div class="wrap topbar">
+      <a class="brand" href="https://toptstudio.xyz/" aria-label="Topt Studio home">
+        <img src="/favicons/favicon-96x96.webp" alt="" width="96" height="96">
+        <span>Topt Studio</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#projects">Projects</a>
+        <a href="#about">Our approach</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/toptstudio" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
     </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">Open source · Android · Browser tools</p>
+      <h1 id="page-title">Useful software, with privacy in mind.</h1>
+      <p class="hero-copy">
+        Topt Studio builds lightweight Android and browser utilities for practical everyday tasks.
+        Explore open-source projects for local network discovery, file sharing, video frame extraction
+        and working with large text files.
+      </p>
+      <div class="badges" aria-label="Project principles">
+        <span class="badge">Open source</span>
+        <span class="badge">Privacy-minded</span>
+        <span class="badge">Lightweight utilities</span>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="section-head">
+        <p class="eyebrow">Explore the projects</p>
+        <h2 id="projects-title">Android and browser tools by Topt Studio</h2>
+        <p class="section-intro">
+          Each project is built for a specific job. Open the live tool to use it, or visit its
+          repository to inspect the source code, read the instructions and report an issue.
+        </p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <p class="card-label">Android · File server</p>
+          <h3>WebServer for Android</h3>
+          <p>
+            Turn an Android phone into a browser-accessible file server. Browse and manage files,
+            upload in chunks, stream downloads and share folders over Wi-Fi or a hotspot. An optional
+            tunnel supports remote access in the Online edition.
+          </p>
+          <div class="card-links">
+            <a href="https://webserver.toptstudio.xyz/">Open WebServer</a>
+            <a href="https://github.com/toptstudio/WebServer-Android">Source code</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <p class="card-label">Browser · Network utility</p>
+          <h3>LanScanner</h3>
+          <p>
+            Check which devices respond on your local Wi-Fi or LAN. LanScanner runs in the browser,
+            detects the available IPv4 subnet where browser permissions allow, and probes selected
+            hosts without sending scan results to a LanScanner backend.
+          </p>
+          <div class="card-links">
+            <a href="https://lanscanner.toptstudio.xyz/">Open LanScanner</a>
+            <a href="https://github.com/toptstudio/LanScanner">Source code</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <p class="card-label">Browser · Video utility</p>
+          <h3>Video Frame Extractor</h3>
+          <p>
+            Extract still images from a video in your browser. Choose a time range, frame rate and
+            JPG or PNG output, preview the frames, then download individual images or a ZIP archive.
+            Video files are processed locally rather than uploaded.
+          </p>
+          <div class="card-links">
+            <a href="https://vf.toptstudio.workers.dev/">Open Frame Extractor</a>
+            <a href="https://github.com/toptstudio/Video-Frame-Extractor">Source code</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <p class="card-label">Browser · Clipboard utility</p>
+          <h3>CBI Unlimited Clipboard</h3>
+          <p>
+            Move very large text files to your clipboard in manageable chunks. The tool includes
+            file editing, search and replace, and live previews for HTML, SVG and Android XML.
+            File handling stays in the browser.
+          </p>
+          <div class="card-links">
+            <a href="https://toptstudio.github.io/CBI-Unlimited-Clipboard/">Open Clipboard Tool</a>
+            <a href="https://github.com/toptstudio/CBI-Unlimited-Clipboard">Source code</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <div class="section-head">
+        <p class="eyebrow">How we build</p>
+        <h2 id="about-title">Transparent tools and clear data handling</h2>
+        <p class="section-intro">
+          Topt Studio focuses on small, useful software rather than accounts, feeds or unnecessary
+          features. Source repositories make it possible to inspect how each project works.
+        </p>
+      </div>
+      <div class="about-grid">
+        <div class="about-panel">
+          <h3>Local-first where it fits</h3>
+          <p>
+            Several tools process files inside the browser or communicate with devices on your own
+            network. Network behavior differs by project, so each repository explains what the tool
+            accesses and what its limitations are.
+          </p>
+        </div>
+        <div class="about-panel">
+          <h3>Open source and inspectable</h3>
+          <p>
+            The source code, usage notes and issue trackers are published on GitHub. Check the
+            individual repository for its current license, requirements and release information.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <p class="eyebrow">Common questions</p>
+        <h2 id="faq-title">About Topt Studio tools</h2>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <h3>Are Topt Studio projects open source?</h3>
+          <p>
+            Yes. Project repositories are linked above. Each repository contains its own source,
+            instructions and license information.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>Do the tools upload my files?</h3>
+          <p>
+            It depends on the tool. Video Frame Extractor and CBI process files locally in the
+            browser. LanScanner sends probes to selected local-network addresses. WebServer is
+            designed to make selected phone files available to other devices you authorize.
+            Review each project README before use.
+          </p>
+        </div>
+        <div class="faq-item">
+          <h3>Where can I view source code or get help?</h3>
+          <p>
+            Visit the <a href="https://github.com/toptstudio" target="_blank" rel="noopener noreferrer">Topt Studio GitHub profile</a>
+            to browse repositories, read documentation or open an issue for a specific project.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>© 2026 Topt Studio. Open-source Android and browser utilities.</span>
+      <a href="https://github.com/toptstudio" target="_blank" rel="noopener noreferrer">Browse all repositories</a>
+    </div>
+  </footer>
 </body>
 </html>
