@@ -19,11 +19,8 @@
   <meta name="twitter:title" content="Topt Studio | Open-Source Android &amp; Browser Tools">
   <meta name="twitter:description" content="Explore Topt Studio's Android and browser utilities.">
   <meta name="twitter:image" content="https://toptstudio.xyz/favicons/icon-192x192.webp">
-  <link rel="icon" type="image/webp" sizes="16x16" href="/favicons/favicon-16x16.webp">
-  <link rel="icon" type="image/webp" sizes="32x32" href="/favicons/favicon-32x32.webp">
-  <link rel="icon" type="image/webp" sizes="48x48" href="/favicons/favicon-48x48.webp">
-  <link rel="icon" type="image/webp" sizes="96x96" href="/favicons/favicon-96x96.webp">
-  <link rel="icon" type="image/webp" sizes="192x192" href="/favicons/icon-192x192.webp">
+  <link rel="icon" type="image/svg+xml" href="/favicons/favicon.svg">
+  <link rel="shortcut icon" href="/favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
 
   <script>
@@ -315,6 +312,7 @@
     .panel-subtitle { margin: 0 0 20px; color: var(--muted); font-size: .86rem; }
     .tool-list { display: grid; gap: 10px; }
     .tool-row {
+      text-decoration: none;
       display: flex;
       align-items: center;
       gap: 13px;
@@ -508,18 +506,13 @@
   <header class="site-header">
     <div class="wrap topbar">
       <a class="brand" href="https://toptstudio.xyz/" aria-label="Topt Studio home">
-        <img src="/favicons/favicon-96x96.webp" alt="" width="96" height="96">
+        <img src="/favicons/icon-192x192.webp" alt="" width="96" height="96">
         <span class="brand-copy">
           <strong>Topt Studio</strong>
           <small>Independent software studio</small>
         </span>
       </a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#projects">Tools</a>
-        <a href="#approach">Our approach</a>
-        <a href="#faq">FAQ</a>
-        <a class="nav-github" href="https://github.com/toptstudio" rel="noopener noreferrer">GitHub profile</a>
-      </nav>
+      
     </div>
   </header>
 
@@ -570,22 +563,22 @@
           <a class="tool-row" href="https://webserver.toptstudio.xyz/">
             <span class="tool-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg></span>
             <span class="tool-row-copy"><strong>WebServer for Android</strong><small>Share files from your phone</small></span>
-            <span class="tool-row-arrow" aria-hidden="true">↗</span>
+            
           </a>
           <a class="tool-row" href="https://lanscanner.toptstudio.xyz/">
             <span class="tool-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/><circle cx="12" cy="12" r="3"/></svg></span>
             <span class="tool-row-copy"><strong>LanScanner</strong><small>Find responding LAN devices</small></span>
-            <span class="tool-row-arrow" aria-hidden="true">↗</span>
+            
           </a>
           <a class="tool-row" href="https://vf.toptstudio.xyz/">
             <span class="tool-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg></span>
             <span class="tool-row-copy"><strong>Video Frame Extractor</strong><small>Save still frames from video</small></span>
-            <span class="tool-row-arrow" aria-hidden="true">↗</span>
+            
           </a>
           <a class="tool-row" href="https://cbi.toptstudio.xyz/">
             <span class="tool-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="4" width="13" height="16" rx="2"/><path d="M5 8H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-1M10 9h7M10 13h7"/></svg></span>
             <span class="tool-row-copy"><strong>CBI Unlimited Clipboard</strong><small>Work with large text files</small></span>
-            <span class="tool-row-arrow" aria-hidden="true">↗</span>
+            
           </a>
         </div>
       </aside>
@@ -608,7 +601,7 @@
         <article class="project-card">
           <div class="card-top">
             <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg></span>
-            <span class="card-category">ANDROID · FILE SERVER</span>
+            <span class="card-category">ANDROID SERVER</span>
           </div>
           <h3>WebServer for Android</h3>
           <p>
@@ -617,7 +610,7 @@
             The Online edition also supports an optional remote-access tunnel.
           </p>
           <div class="card-links">
-            <a class="button button-primary" href="https://webserver.toptstudio.xyz/">Launch WebServer <span aria-hidden="true">↗</span></a>
+            <a class="button button-primary" href="https://webserver.toptstudio.xyz/">Launch WebServer</a>
             <a class="button button-secondary" href="https://github.com/toptstudio/WebServer-Android" rel="noopener noreferrer">Source code</a>
           </div>
         </article>
@@ -625,7 +618,7 @@
         <article class="project-card">
           <div class="card-top">
             <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/><circle cx="12" cy="12" r="3"/></svg></span>
-            <span class="card-category">BROWSER · NETWORK</span>
+            <span class="card-category">LAN SCANNER</span>
           </div>
           <h3>LanScanner</h3>
           <p>
@@ -634,7 +627,7 @@
             not a full port scan or device-identification tool.
           </p>
           <div class="card-links">
-            <a class="button button-primary" href="https://lanscanner.toptstudio.xyz/">Launch LanScanner <span aria-hidden="true">↗</span></a>
+            <a class="button button-primary" href="https://lanscanner.toptstudio.xyz/">Launch LanScanner</a>
             <a class="button button-secondary" href="https://github.com/toptstudio/LanScanner" rel="noopener noreferrer">Source code</a>
           </div>
         </article>
@@ -642,7 +635,7 @@
         <article class="project-card">
           <div class="card-top">
             <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg></span>
-            <span class="card-category">BROWSER · VIDEO</span>
+            <span class="card-category">VIDEO FRAMES</span>
           </div>
           <h3>Video Frame Extractor</h3>
           <p>
@@ -651,7 +644,7 @@
             Video files are processed locally in the browser.
           </p>
           <div class="card-links">
-            <a class="button button-primary" href="https://vf.toptstudio.xyz/">Launch Frame Extractor <span aria-hidden="true">↗</span></a>
+            <a class="button button-primary" href="https://vf.toptstudio.xyz/">Launch Frame Extractor</a>
             <a class="button button-secondary" href="https://github.com/toptstudio/Video-Frame-Extractor" rel="noopener noreferrer">Source code</a>
           </div>
         </article>
@@ -659,7 +652,7 @@
         <article class="project-card">
           <div class="card-top">
             <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="4" width="13" height="16" rx="2"/><path d="M5 8H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-1M10 9h7M10 13h7"/></svg></span>
-            <span class="card-category">BROWSER · CLIPBOARD</span>
+            <span class="card-category">CLIPBOARD TOOL</span>
           </div>
           <h3>CBI Unlimited Clipboard</h3>
           <p>
@@ -668,7 +661,7 @@
             handling takes place in the browser.
           </p>
           <div class="card-links">
-            <a class="button button-primary" href="https://cbi.toptstudio.xyz/">Launch Clipboard Tool <span aria-hidden="true">↗</span></a>
+            <a class="button button-primary" href="https://cbi.toptstudio.xyz/">Launch Clipboard Tool</a>
             <a class="button button-secondary" href="https://github.com/toptstudio/CBI-Unlimited-Clipboard#how-to-use" rel="noopener noreferrer">Usage guide</a>
             <a class="button button-secondary" href="https://github.com/toptstudio/CBI-Unlimited-Clipboard" rel="noopener noreferrer">Source</a>
           </div>
@@ -733,7 +726,7 @@
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <span>© 2026 Topt Studio · Open-source Android and browser utilities.</span>
+      <span>© 2026 Topt Studio<br>Open-source Android and browser utilities.</span>
       <div class="footer-links">
         <a href="#projects">Explore tools</a>
         <a href="https://github.com/toptstudio" rel="noopener noreferrer">GitHub</a>
