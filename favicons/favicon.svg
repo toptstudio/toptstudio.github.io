@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Topt Studio TS monogram">
+  <title>Topt Studio</title>
+  <desc>A minimal TS monogram with a cyan-to-blue-to-violet gradient and a transparent background.</desc>
+  <defs>
+    <linearGradient id="brandGradient" x1="64" y1="112" x2="448" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#75E8FF"/>
+      <stop offset="0.48" stop-color="#4C91FF"/>
+      <stop offset="1" stop-color="#9A6BFF"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#brandGradient)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M82 126 H238 M160 126 V386" stroke-width="58"/>
+    <path d="M420 194 C420 156 390 132 350 132 H326 C286 132 262 157 262 192 C262 222 281 243 316 253 L360 265 C396 275 416 297 416 332 C416 369 387 392 349 392 H326 C286 392 262 368 262 332" stroke-width="54"/>
+  </g>
+</svg>

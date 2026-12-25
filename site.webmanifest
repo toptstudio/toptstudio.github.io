@@ -1,0 +1,23 @@
+{
+  "name": "Topt Studio",
+  "short_name": "Topt Studio",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#080e1b",
+  "theme_color": "#0a1020",
+  "icons": [
+    {
+      "src": "/favicons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
