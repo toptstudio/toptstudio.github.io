@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
-"""Generate all Topt Studio favicons from one SVG master.
+"""Generate every Topt Studio icon from one SVG master.
 
 Install: python -m pip install pillow cairosvg
 Run:     python tools/generate_brand_icons.py
+
+All standard PNG outputs keep full RGBA colour and alpha transparency.
+The SVG is rasterised with 4x supersampling to preserve smooth gradients
+and clean contours at small favicon sizes.
 """
 from pathlib import Path
 from io import BytesIO
+
 import cairosvg
 from PIL import Image
 
@@ -16,25 +21,30 @@ BRANDING = ROOT / "assets/branding"
 
 
 def render(size: int) -> Image.Image:
-    """Render the vector directly at each target size for crisp small icons."""
-    raw = cairosvg.svg2png(url=str(MASTER), output_width=size, output_height=size)
-    return Image.open(BytesIO(raw)).convert("RGBA")
+    """Render from the vector master with supersampling, then downsample."""
+    scale = 4
+    raw = cairosvg.svg2png(
+        url=str(MASTER),
+        output_width=size * scale,
+        output_height=size * scale,
+    )
+    with Image.open(BytesIO(raw)) as source:
+        return source.convert("RGBA").resize(
+            (size, size),
+            Image.Resampling.LANCZOS,
+        )
 
 
 def save_png(image: Image.Image, path: Path) -> None:
+    """Save a full-colour RGBA PNG; do not quantise away gradient detail."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    # Palette PNG keeps gradients compact while preserving transparency.
-    indexed = image.convert("RGBA").quantize(
-        colors=256,
-        method=Image.Quantize.FASTOCTREE,
-        dither=Image.Dither.NONE,
-    )
-    indexed.save(path, format="PNG", optimize=True)
+    image.save(path, format="PNG", optimize=True, compress_level=9)
 
 
 def save_webp(image: Image.Image, path: Path) -> None:
+    """Save lossless WebP, preserving the gradient and transparent pixels."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    image.save(path, format="WEBP", quality=92, method=6, exact=True)
+    image.save(path, format="WEBP", lossless=True, quality=100, method=6, exact=True)
 
 
 def main() -> None:
@@ -52,14 +62,24 @@ def main() -> None:
     save_png(images[150], FAVICONS / "mstile-150x150.png")
     save_png(images[512], BRANDING / "toptstudio-logo-transparent.png")
 
-    # iOS home-screen artwork uses an opaque tile for reliable display.
+    # iOS home-screen icons are delivered on a solid studio-dark tile.
     apple_size = 180
-    tile = Image.new("RGBA", (apple_size, apple_size), (9, 17, 32, 255))
-    mark = render(apple_size - 32)
+    tile = Image.new("RGBA", (apple_size, apple_size), (8, 14, 27, 255))
+    mark = render(apple_size - 24)
     tile.alpha_composite(mark, ((apple_size - mark.width) // 2, (apple_size - mark.height) // 2))
-    tile.convert("RGB").save(FAVICONS / "apple-touch-icon.png", format="PNG", optimize=True)
+    tile.convert("RGB").save(
+        FAVICONS / "apple-touch-icon.png",
+        format="PNG",
+        optimize=True,
+        compress_level=9,
+    )
 
-    images[48].save(ROOT / "favicon.ico", format="ICO", sizes=[(16, 16), (32, 32), (48, 48)])
+    # Root ICO contains native 16px, 32px and 48px sub-images.
+    images[48].save(
+        ROOT / "favicon.ico",
+        format="ICO",
+        sizes=[(16, 16), (32, 32), (48, 48)],
+    )
 
 
 if __name__ == "__main__":
