@@ -8,7 +8,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://toptstudio.xyz/">
   <meta name="theme-color" content="#0a1020">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https://raw.githubusercontent.com data:; font-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Topt Studio">
   <meta property="og:title" content="Topt Studio | Open-Source Android &amp; Browser Tools">
@@ -477,8 +477,7 @@
       gap: 16px;
       margin-top: 0;
     }
-    .footer-links a,
-    .footer-email {
+    .footer-links a {
       display: inline-flex;
       align-items: center;
       min-height: 0;
@@ -488,8 +487,7 @@
       line-height: 1.45;
       text-decoration: none;
     }
-    .footer-links a:hover,
-    .footer-email:hover {
+    .footer-links a:hover {
       text-decoration: underline;
       text-underline-offset: .25em;
     }
@@ -636,17 +634,17 @@
             
           </a>
           <a class="tool-row" href="https://lanscanner.toptstudio.xyz/">
-            <span class="tool-mark"><img src="/assets/project-icons/lanscanner.svg" alt="" aria-hidden="true" width="38" height="38" loading="lazy" decoding="async"></span>
+            <span class="tool-mark"><img src="https://raw.githubusercontent.com/toptstudio/LanScanner/refs/heads/LanScanner/icon.svg" alt="" aria-hidden="true" width="38" height="38" loading="lazy" decoding="async"></span>
             <span class="tool-row-copy"><strong>LanScanner</strong><small>Find responding LAN devices</small></span>
             
           </a>
           <a class="tool-row" href="https://vf.toptstudio.xyz/">
-            <span class="tool-mark"><img src="/assets/project-icons/frame-extractor.svg" alt="" aria-hidden="true" width="38" height="38" loading="lazy" decoding="async"></span>
+            <span class="tool-mark"><img src="https://raw.githubusercontent.com/toptstudio/Video-Frame-Extractor/refs/heads/vf/icon.svg" alt="" aria-hidden="true" width="38" height="38" loading="lazy" decoding="async"></span>
             <span class="tool-row-copy"><strong>Video Frame Extractor</strong><small>Save still frames from video</small></span>
             
           </a>
           <a class="tool-row" href="https://cbi.toptstudio.xyz/">
-            <span class="tool-mark"><img src="/assets/project-icons/cbi.svg" alt="" aria-hidden="true" width="38" height="38" loading="lazy" decoding="async"></span>
+            <span class="tool-mark"><img src="https://raw.githubusercontent.com/toptstudio/CBI-Unlimited-Clipboard/refs/heads/CBI/icon.svg" alt="" aria-hidden="true" width="38" height="38" loading="lazy" decoding="async"></span>
             <span class="tool-row-copy"><strong>CBI Unlimited Clipboard</strong><small>Work with large text files</small></span>
             
           </a>
@@ -687,7 +685,7 @@
 
         <article class="project-card">
           <div class="card-top">
-            <span class="card-icon"><img src="/assets/project-icons/lanscanner.svg" alt="" aria-hidden="true" width="48" height="48" loading="lazy" decoding="async"></span>
+            <span class="card-icon"><img src="https://raw.githubusercontent.com/toptstudio/LanScanner/refs/heads/LanScanner/icon.svg" alt="" aria-hidden="true" width="48" height="48" loading="lazy" decoding="async"></span>
             <span class="card-category">LAN SCANNER</span>
           </div>
           <h3>LanScanner</h3>
@@ -704,7 +702,7 @@
 
         <article class="project-card">
           <div class="card-top">
-            <span class="card-icon"><img src="/assets/project-icons/frame-extractor.svg" alt="" aria-hidden="true" width="48" height="48" loading="lazy" decoding="async"></span>
+            <span class="card-icon"><img src="https://raw.githubusercontent.com/toptstudio/Video-Frame-Extractor/refs/heads/vf/icon.svg" alt="" aria-hidden="true" width="48" height="48" loading="lazy" decoding="async"></span>
             <span class="card-category">VIDEO FRAMES</span>
           </div>
           <h3>Video Frame Extractor</h3>
@@ -721,7 +719,7 @@
 
         <article class="project-card">
           <div class="card-top">
-            <span class="card-icon"><img src="/assets/project-icons/cbi.svg" alt="" aria-hidden="true" width="48" height="48" loading="lazy" decoding="async"></span>
+            <span class="card-icon"><img src="https://raw.githubusercontent.com/toptstudio/CBI-Unlimited-Clipboard/refs/heads/CBI/icon.svg" alt="" aria-hidden="true" width="48" height="48" loading="lazy" decoding="async"></span>
             <span class="card-category">CLIPBOARD TOOL</span>
           </div>
           <h3>CBI Unlimited Clipboard</h3>
@@ -803,10 +801,9 @@
       <p class="footer-copyright">© 2026 Topt Studio</p>
       <div class="footer-bottom">
         <div class="footer-links">
-          <a href="#projects">Explore tools</a>
           <a href="https://github.com/toptstudio" rel="noopener noreferrer">GitHub</a>
+          <a href="mailto:toptstudio@gmail.com">toptstudio@gmail.com</a>
         </div>
-        <a class="footer-email" href="mailto:toptstudio@gmail.com">toptstudio@gmail.com</a>
       </div>
     </div>
   </footer>
