@@ -4,10 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Topt Studio | Open-Source Android &amp; Browser Tools</title>
-  <meta name="description" content="Explore Topt Studio's open-source Android and browser tools: a LAN scanner, Android file server, video frame extractor and clipboard utility.">
+  <meta name="description" content="Discover Topt Studio's open-source Android and browser utilities: WebServer, LanScanner, Video Frame Extractor and CBI Unlimited Clipboard.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://toptstudio.xyz/">
-  <meta name="theme-color" content="#0a0f1a">
+  <meta name="theme-color" content="#0a1020">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Topt Studio">
   <meta property="og:title" content="Topt Studio | Open-Source Android &amp; Browser Tools">
@@ -24,6 +25,53 @@
   <link rel="icon" type="image/webp" sizes="96x96" href="/favicons/favicon-96x96.webp">
   <link rel="icon" type="image/webp" sizes="192x192" href="/favicons/icon-192x192.webp">
   <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon.png">
+
+  <script>
+    (function () {
+      "use strict";
+
+      // This homepage does not use browser notifications. Do not request them.
+      try {
+        if (window.Notification && typeof window.Notification.requestPermission === "function") {
+          Object.defineProperty(window.Notification, "requestPermission", {
+            value: function () { return Promise.resolve("denied"); },
+            configurable: false,
+            writable: false
+          });
+        }
+      } catch (error) {
+        try {
+          if (window.Notification) {
+            window.Notification.requestPermission = function () {
+              return Promise.resolve("denied");
+            };
+          }
+        } catch (ignored) {}
+      }
+
+      // Remove service workers and push subscriptions previously installed on this origin.
+      // The companion /sw.js file also unregisters itself when an old copy updates.
+      async function removeLegacyWorkers() {
+        if (!("serviceWorker" in navigator) || !navigator.serviceWorker.getRegistrations) return;
+        try {
+          const registrations = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(registrations.map(async function (registration) {
+            try {
+              if (registration.pushManager) {
+                const subscription = await registration.pushManager.getSubscription();
+                if (subscription) await subscription.unsubscribe();
+              }
+            } catch (error) {}
+            try {
+              await registration.unregister();
+            } catch (error) {}
+          }));
+        } catch (error) {}
+      }
+      window.addEventListener("load", removeLegacyWorkers, { once: true });
+    }());
+  </script>
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -37,9 +85,7 @@
           "@type": "ImageObject",
           "url": "https://toptstudio.xyz/favicons/icon-192x192.webp"
         },
-        "sameAs": [
-          "https://github.com/toptstudio"
-        ]
+        "sameAs": ["https://github.com/toptstudio"]
       },
       {
         "@type": "WebSite",
@@ -54,91 +100,407 @@
     ]
   }
   </script>
+
   <style>
     :root {
-      color-scheme: light dark;
-      --bg: #f6f8fc;
-      --surface: #ffffff;
-      --surface-soft: #eef3f9;
-      --text: #152033;
-      --muted: #536176;
-      --line: #dce4ef;
-      --accent: #087fc2;
-      --accent-soft: #e1f2fc;
-      --shadow: 0 12px 36px rgba(16, 36, 64, .07);
+      color-scheme: dark;
+      --bg: #080e1b;
+      --surface: #101a2d;
+      --surface-raised: #14223a;
+      --surface-soft: #0d1728;
+      --text: #f3f7ff;
+      --muted: #a9bad2;
+      --line: #263752;
+      --accent: #72d7ff;
+      --accent-strong: #4fa9ff;
+      --accent-soft: rgba(88, 190, 255, .12);
+      --green: #76e0bc;
+      --shadow: 0 20px 56px rgba(0, 0, 0, .24);
+      --radius: 22px;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0a0f1a;
-        --surface: #111a29;
-        --surface-soft: #182438;
-        --text: #edf4ff;
-        --muted: #b0bfd3;
-        --line: #28364a;
-        --accent: #5cc5ff;
-        --accent-soft: #153951;
-        --shadow: 0 12px 36px rgba(0, 0, 0, .22);
-      }
-    }
+
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
     body {
       margin: 0;
-      background: var(--bg);
+      min-width: 320px;
+      background:
+        radial-gradient(ellipse at 78% 2%, rgba(43, 117, 207, .18), transparent 35rem),
+        radial-gradient(ellipse at 5% 40%, rgba(27, 151, 188, .08), transparent 32rem),
+        var(--bg);
       color: var(--text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
-    a { color: var(--accent); text-underline-offset: 3px; }
-    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
-    .wrap { width: min(100% - 40px, 1040px); margin: 0 auto; }
-    .site-header { padding: 28px 0 18px; }
-    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; }
-    .brand img { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--accent); object-fit: cover; }
-    .brand span { font-size: 1.1rem; font-weight: 800; letter-spacing: -.02em; }
-    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
-    nav a { color: var(--muted); font-size: .94rem; font-weight: 650; text-decoration: none; }
-    nav a:hover { color: var(--accent); }
-    .hero { padding: 76px 0 64px; }
-    .eyebrow { color: var(--accent); font-size: .78rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
-    h1 { max-width: 800px; margin: 12px 0 18px; font-size: clamp(2.2rem, 6vw, 4.15rem); line-height: 1.08; letter-spacing: -.055em; }
-    .hero-copy { max-width: 740px; margin: 0; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.25rem); }
-    .badges { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 25px; }
-    .badge { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); font-size: .78rem; font-weight: 750; }
-    section { padding: 38px 0; }
-    .section-head { max-width: 720px; margin-bottom: 22px; }
-    h2 { margin: 0 0 8px; font-size: clamp(1.55rem, 3vw, 2.1rem); line-height: 1.2; letter-spacing: -.035em; }
-    .section-intro { margin: 0; color: var(--muted); }
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .card { display: flex; flex-direction: column; min-height: 245px; padding: 22px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); }
-    .card-label { margin: 0 0 8px; color: var(--accent); font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
-    .card h3 { margin: 0 0 9px; font-size: 1.22rem; line-height: 1.3; }
-    .card p { margin: 0; color: var(--muted); }
-    .card-links { display: flex; flex-wrap: wrap; gap: 16px; margin-top: auto; padding-top: 20px; font-size: .91rem; font-weight: 750; }
-    .card-links a { text-decoration: none; }
-    .card-links a:hover { text-decoration: underline; }
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-    .about-panel { padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface-soft); }
-    .about-panel h3 { margin: 0 0 8px; font-size: 1.1rem; }
-    .about-panel p { margin: 0; color: var(--muted); }
-    .faq { border-top: 1px solid var(--line); }
-    .faq-item { padding: 18px 0; border-bottom: 1px solid var(--line); }
-    .faq-item h3 { margin: 0 0 5px; font-size: 1rem; }
-    .faq-item p { margin: 0; color: var(--muted); }
-    footer { margin-top: 36px; padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
-    .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-    @media (max-width: 680px) {
-      .wrap { width: min(100% - 28px, 1040px); }
-      .topbar { align-items: flex-start; flex-direction: column; gap: 14px; }
-      nav { gap: 15px; }
-      .hero { padding: 54px 0 40px; }
-      .grid, .about-grid { grid-template-columns: 1fr; }
-      .card { min-height: 0; }
+    a { color: inherit; text-underline-offset: 4px; }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+      border-radius: 8px;
+    }
+    button { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 44px)); margin: 0 auto; }
+
+    .site-header {
+      position: relative;
+      z-index: 5;
+      border-bottom: 1px solid rgba(123, 160, 205, .14);
+      background: rgba(8, 14, 27, .76);
+      backdrop-filter: blur(16px);
+    }
+    .topbar {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      flex: 0 0 auto;
+    }
+    .brand img {
+      display: block;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(114, 215, 255, .55);
+      border-radius: 14px;
+      object-fit: cover;
+      box-shadow: 0 0 26px rgba(82, 169, 255, .18);
+    }
+    .brand-copy { display: grid; line-height: 1.15; }
+    .brand-copy strong { font-size: 1rem; letter-spacing: -.025em; }
+    .brand-copy small { margin-top: 4px; color: var(--muted); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a {
+      color: var(--muted);
+      font-size: .88rem;
+      font-weight: 650;
+      text-decoration: none;
+      transition: color .18s ease;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links .nav-github {
+      padding: 9px 15px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--text);
+      background: rgba(255,255,255,.025);
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(290px, .85fr);
+      align-items: center;
+      gap: clamp(36px, 6vw, 78px);
+      padding: 86px 0 78px;
+    }
+    .hero::before {
+      position: absolute;
+      top: 28px;
+      left: -110px;
+      width: 280px;
+      height: 280px;
+      border: 1px solid rgba(114, 215, 255, .08);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 16px;
+      color: var(--accent);
+      font-size: .73rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      width: 22px;
+      height: 1px;
+      background: var(--accent);
+      content: "";
+    }
+    h1 {
+      max-width: 680px;
+      margin: 0;
+      font-size: clamp(2.8rem, 6.2vw, 5.2rem);
+      line-height: 1.02;
+      letter-spacing: -.065em;
+    }
+    .headline-accent {
+      background: linear-gradient(105deg, #f3f7ff 4%, #72d7ff 54%, #86aaff 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .hero-copy {
+      max-width: 610px;
+      margin: 23px 0 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.6vw, 1.14rem);
+      line-height: 1.8;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 11px 17px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-size: .9rem;
+      font-weight: 750;
+      text-decoration: none;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary {
+      border-color: transparent;
+      background: linear-gradient(110deg, #72d7ff, #78aaff);
+      color: #071323;
+      box-shadow: 0 9px 28px rgba(78, 169, 255, .2);
+    }
+    .button-secondary { background: rgba(255,255,255,.035); color: var(--text); }
+    .button svg { width: 16px; height: 16px; }
+    .hero-notes { display: flex; flex-wrap: wrap; gap: 17px; margin-top: 26px; }
+    .hero-note { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: .78rem; font-weight: 650; }
+    .hero-note svg { width: 15px; height: 15px; color: var(--green); }
+
+    .hero-panel {
+      position: relative;
+      overflow: hidden;
+      padding: 25px;
+      border: 1px solid rgba(114, 177, 231, .24);
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(80, 153, 255, .2), transparent 16rem),
+        linear-gradient(145deg, rgba(21, 38, 64, .96), rgba(12, 22, 39, .96));
+      box-shadow: var(--shadow);
+    }
+    .hero-panel::after {
+      position: absolute;
+      right: -56px;
+      bottom: -86px;
+      width: 220px;
+      height: 220px;
+      border: 1px solid rgba(114, 215, 255, .12);
+      border-radius: 50%;
+      box-shadow: 0 0 0 24px rgba(114, 215, 255, .025), 0 0 0 48px rgba(114, 215, 255, .018);
+      content: "";
+      pointer-events: none;
+    }
+    .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .panel-heading span:first-child { color: var(--muted); font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .panel-count {
+      padding: 5px 9px;
+      border: 1px solid rgba(114, 215, 255, .2);
+      border-radius: 999px;
+      background: rgba(114, 215, 255, .08);
+      color: var(--accent);
+      font-size: .7rem;
+      font-weight: 800;
+    }
+    .panel-title { margin: 28px 0 6px; font-size: 1.42rem; letter-spacing: -.035em; }
+    .panel-subtitle { margin: 0 0 20px; color: var(--muted); font-size: .86rem; }
+    .tool-list { display: grid; gap: 10px; }
+    .tool-row {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-height: 62px;
+      padding: 10px 12px;
+      border: 1px solid rgba(154, 184, 223, .13);
+      border-radius: 14px;
+      background: rgba(255,255,255,.035);
+    }
+    .tool-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      place-items: center;
+      border: 1px solid rgba(114, 215, 255, .17);
+      border-radius: 11px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .tool-mark svg { width: 19px; height: 19px; }
+    .tool-row-copy { display: grid; min-width: 0; line-height: 1.25; }
+    .tool-row-copy strong { font-size: .84rem; }
+    .tool-row-copy small { margin-top: 5px; color: var(--muted); font-size: .73rem; }
+    .tool-row-arrow { margin-left: auto; color: #7f94b0; font-size: 1rem; }
+
+    section.content-section { padding: 56px 0; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 25px;
+    }
+    .section-heading-copy { max-width: 720px; }
+    .section-heading .eyebrow { margin-bottom: 10px; }
+    h2 {
+      margin: 0;
+      font-size: clamp(1.85rem, 3.6vw, 2.7rem);
+      line-height: 1.13;
+      letter-spacing: -.05em;
+    }
+    .section-intro { max-width: 650px; margin: 12px 0 0; color: var(--muted); }
+    .section-side-note { max-width: 210px; color: #8194b0; font-size: .78rem; text-align: right; }
+
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .project-card {
+      position: relative;
+      display: flex;
+      min-height: 278px;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(18, 31, 52, .98), rgba(13, 23, 40, .98));
+      box-shadow: 0 10px 30px rgba(0,0,0,.12);
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(114, 215, 255, .4);
+      box-shadow: 0 18px 44px rgba(0,0,0,.23);
+    }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .card-icon {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border: 1px solid rgba(114, 215, 255, .22);
+      border-radius: 15px;
+      background: linear-gradient(145deg, rgba(114, 215, 255, .16), rgba(79, 169, 255, .08));
+      color: var(--accent);
+    }
+    .card-icon svg { width: 23px; height: 23px; }
+    .card-category {
+      padding: 6px 10px;
+      border: 1px solid rgba(154, 184, 223, .14);
+      border-radius: 999px;
+      color: #a8bad1;
+      font-size: .69rem;
+      font-weight: 750;
+      letter-spacing: .04em;
+    }
+    .project-card h3 { margin: 20px 0 8px; font-size: 1.28rem; letter-spacing: -.035em; line-height: 1.25; }
+    .project-card p { margin: 0; color: var(--muted); font-size: .91rem; line-height: 1.75; }
+    .card-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 22px; }
+    .card-links .button { min-height: 40px; padding: 8px 13px; font-size: .8rem; }
+    .card-links .button-secondary { border-color: rgba(154,184,223,.2); color: #cfdaea; }
+
+    .values-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .value-card {
+      min-height: 176px;
+      padding: 21px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(16, 26, 45, .72);
+    }
+    .value-number { color: var(--accent); font-size: .72rem; font-weight: 850; letter-spacing: .14em; }
+    .value-card h3 { margin: 15px 0 7px; font-size: 1rem; }
+    .value-card p { margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.7; }
+
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-list details { border-bottom: 1px solid var(--line); }
+    .faq-list summary {
+      display: flex;
+      min-height: 61px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      cursor: pointer;
+      font-size: .96rem;
+      font-weight: 750;
+      list-style: none;
+    }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary::after { color: var(--accent); content: "+"; font-size: 1.3rem; font-weight: 500; }
+    .faq-list details[open] summary::after { content: "−"; }
+    .faq-list details p { max-width: 820px; margin: 0 0 19px; color: var(--muted); font-size: .9rem; }
+    .faq-list a { color: var(--accent); }
+
+    .footer {
+      margin-top: 36px;
+      border-top: 1px solid rgba(123, 160, 205, .16);
+      background: rgba(5, 10, 19, .35);
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 27px 0 34px;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { color: #c4d2e5; text-decoration: none; }
+    .footer-links a:hover { color: var(--accent); }
+
+    .site-notice {
+      position: fixed;
+      z-index: 20;
+      right: 18px;
+      bottom: 18px;
+      max-width: min(420px, calc(100% - 36px));
+      padding: 13px 16px;
+      border: 1px solid rgba(114, 215, 255, .36);
+      border-radius: 13px;
+      background: #14243b;
+      color: var(--text);
+      box-shadow: var(--shadow);
+      font-size: .86rem;
+    }
+    .site-notice[hidden] { display: none; }
+
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr; gap: 42px; padding-top: 66px; }
+      .hero-panel { max-width: 590px; }
+      .section-side-note { display: none; }
+      .values-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: min(100% - 30px, 1120px); }
+      .topbar { min-height: 70px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 12px; padding: 13px 0; }
+      .nav-links { width: 100%; gap: 18px; overflow-x: auto; padding: 2px 0 4px; }
+      .nav-links a { flex: 0 0 auto; font-size: .82rem; }
+      .nav-links .nav-github { padding: 6px 11px; }
+      .hero { padding: 54px 0 48px; gap: 34px; }
+      h1 { font-size: clamp(2.65rem, 12vw, 4.1rem); }
+      .hero-copy { font-size: .99rem; }
+      .hero-panel { padding: 20px; border-radius: 21px; }
+      section.content-section { padding: 43px 0; }
+      .section-heading { margin-bottom: 20px; }
+      .project-grid, .values-grid { grid-template-columns: 1fr; }
+      .project-card { min-height: 0; padding: 20px; }
+      .value-card { min-height: 0; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 12px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
     }
   </style>
 </head>
@@ -147,167 +509,328 @@
     <div class="wrap topbar">
       <a class="brand" href="https://toptstudio.xyz/" aria-label="Topt Studio home">
         <img src="/favicons/favicon-96x96.webp" alt="" width="96" height="96">
-        <span>Topt Studio</span>
+        <span class="brand-copy">
+          <strong>Topt Studio</strong>
+          <small>Independent software studio</small>
+        </span>
       </a>
-      <nav aria-label="Main navigation">
-        <a href="#projects">Projects</a>
-        <a href="#about">Our approach</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#projects">Tools</a>
+        <a href="#approach">Our approach</a>
         <a href="#faq">FAQ</a>
-        <a href="https://github.com/toptstudio" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="nav-github" href="https://github.com/toptstudio" rel="noopener noreferrer">GitHub profile</a>
       </nav>
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="hero" aria-labelledby="page-title">
-      <p class="eyebrow">Open source · Android · Browser tools</p>
-      <h1 id="page-title">Useful software, with privacy in mind.</h1>
-      <p class="hero-copy">
-        Topt Studio builds lightweight Android and browser utilities for practical everyday tasks.
-        Explore open-source projects for local network discovery, file sharing, video frame extraction
-        and working with large text files.
-      </p>
-      <div class="badges" aria-label="Project principles">
-        <span class="badge">Open source</span>
-        <span class="badge">Privacy-minded</span>
-        <span class="badge">Lightweight utilities</span>
+  <main>
+    <section class="wrap hero" aria-labelledby="page-title">
+      <div class="hero-copy-column">
+        <p class="eyebrow">Open source · Android · Browser</p>
+        <h1 id="page-title">Small tools.<br><span class="headline-accent">Clear purpose.</span></h1>
+        <p class="hero-copy">
+          Topt Studio builds practical Android and browser utilities that help you get everyday
+          tasks done. Explore focused tools for file sharing, local network discovery, video frames
+          and large text files — with source code available to inspect.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">
+            Explore the tools
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a class="button button-secondary" href="https://github.com/toptstudio" rel="noopener noreferrer">
+            Browse source code
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18c-4.5 1.4-4.5-2.5-6.3-3m12.6 6v-3.5a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6A4.7 4.7 0 0 0 18.7 6a4.3 4.3 0 0 0-.1-3S17.5 2.7 15 4.4a13 13 0 0 0-7 0C5.5 2.7 4.4 3 4.4 3a4.3 4.3 0 0 0-.1 3 4.7 4.7 0 0 0-1.3 3.2c0 4.7 2.8 5.7 5.5 6a3 3 0 0 0-.8 2.3V21"/></svg>
+          </a>
+        </div>
+        <div class="hero-notes" aria-label="Studio principles">
+          <span class="hero-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+            Open-source projects
+          </span>
+          <span class="hero-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+            Purpose-built utilities
+          </span>
+          <span class="hero-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+            Clear project documentation
+          </span>
+        </div>
       </div>
+
+      <aside class="hero-panel" aria-label="Topt Studio toolkit overview">
+        <div class="panel-heading">
+          <span>The toolkit</span>
+          <span class="panel-count">04 PROJECTS</span>
+        </div>
+        <h2 class="panel-title">Built for useful work.</h2>
+        <p class="panel-subtitle">Choose a task and open the tool made for it.</p>
+        <div class="tool-list">
+          <a class="tool-row" href="https://webserver.toptstudio.xyz/">
+            <span class="tool-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg></span>
+            <span class="tool-row-copy"><strong>WebServer for Android</strong><small>Share files from your phone</small></span>
+            <span class="tool-row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="tool-row" href="https://lanscanner.toptstudio.xyz/">
+            <span class="tool-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <span class="tool-row-copy"><strong>LanScanner</strong><small>Find responding LAN devices</small></span>
+            <span class="tool-row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="tool-row" href="https://vf.toptstudio.xyz/">
+            <span class="tool-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg></span>
+            <span class="tool-row-copy"><strong>Video Frame Extractor</strong><small>Save still frames from video</small></span>
+            <span class="tool-row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="tool-row" href="https://cbi.toptstudio.xyz/">
+            <span class="tool-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="4" width="13" height="16" rx="2"/><path d="M5 8H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-1M10 9h7M10 13h7"/></svg></span>
+            <span class="tool-row-copy"><strong>CBI Unlimited Clipboard</strong><small>Work with large text files</small></span>
+            <span class="tool-row-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </aside>
     </section>
 
-    <section id="projects" aria-labelledby="projects-title">
-      <div class="section-head">
-        <p class="eyebrow">Explore the projects</p>
-        <h2 id="projects-title">Android and browser tools by Topt Studio</h2>
-        <p class="section-intro">
-          Each project is built for a specific job. Open the live tool to use it, or visit its
-          repository to inspect the source code, read the instructions and report an issue.
-        </p>
+    <section class="wrap content-section" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <div class="section-heading-copy">
+          <p class="eyebrow">Explore the projects</p>
+          <h2 id="projects-title">Tools for everyday tasks.</h2>
+          <p class="section-intro">
+            Each project focuses on one job. Launch the live tool, or visit its GitHub repository
+            to read the documentation, inspect the source and report an issue.
+          </p>
+        </div>
+        <p class="section-side-note">Four focused projects.<br>One independent studio.</p>
       </div>
-      <div class="grid">
-        <article class="card">
-          <p class="card-label">Android · File server</p>
+
+      <div class="project-grid">
+        <article class="project-card">
+          <div class="card-top">
+            <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg></span>
+            <span class="card-category">ANDROID · FILE SERVER</span>
+          </div>
           <h3>WebServer for Android</h3>
           <p>
             Turn an Android phone into a browser-accessible file server. Browse and manage files,
-            upload in chunks, stream downloads and share folders over Wi-Fi or a hotspot. An optional
-            tunnel supports remote access in the Online edition.
+            upload in chunks, stream downloads and share selected folders over Wi-Fi or a hotspot.
+            The Online edition also supports an optional remote-access tunnel.
           </p>
           <div class="card-links">
-            <a href="https://webserver.toptstudio.xyz/">Open WebServer</a>
-            <a href="https://github.com/toptstudio/WebServer-Android">Source code</a>
+            <a class="button button-primary" href="https://webserver.toptstudio.xyz/">Launch WebServer <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="https://github.com/toptstudio/WebServer-Android" rel="noopener noreferrer">Source code</a>
           </div>
         </article>
 
-        <article class="card">
-          <p class="card-label">Browser · Network utility</p>
+        <article class="project-card">
+          <div class="card-top">
+            <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <span class="card-category">BROWSER · NETWORK</span>
+          </div>
           <h3>LanScanner</h3>
           <p>
-            Check which devices respond on your local Wi-Fi or LAN. LanScanner runs in the browser,
-            detects the available IPv4 subnet where browser permissions allow, and probes selected
-            hosts without sending scan results to a LanScanner backend.
+            Check which devices respond on your local Wi-Fi or LAN. LanScanner runs in the browser
+            and probes selected hosts using HTTP requests. It is designed for basic device discovery,
+            not a full port scan or device-identification tool.
           </p>
           <div class="card-links">
-            <a href="https://lanscanner.toptstudio.xyz/">Open LanScanner</a>
-            <a href="https://github.com/toptstudio/LanScanner">Source code</a>
+            <a class="button button-primary" href="https://lanscanner.toptstudio.xyz/">Launch LanScanner <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="https://github.com/toptstudio/LanScanner" rel="noopener noreferrer">Source code</a>
           </div>
         </article>
 
-        <article class="card">
-          <p class="card-label">Browser · Video utility</p>
+        <article class="project-card">
+          <div class="card-top">
+            <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg></span>
+            <span class="card-category">BROWSER · VIDEO</span>
+          </div>
           <h3>Video Frame Extractor</h3>
           <p>
             Extract still images from a video in your browser. Choose a time range, frame rate and
             JPG or PNG output, preview the frames, then download individual images or a ZIP archive.
-            Video files are processed locally rather than uploaded.
+            Video files are processed locally in the browser.
           </p>
           <div class="card-links">
-            <a href="https://vf.toptstudio.workers.dev/">Open Frame Extractor</a>
-            <a href="https://github.com/toptstudio/Video-Frame-Extractor">Source code</a>
+            <a class="button button-primary" href="https://vf.toptstudio.xyz/">Launch Frame Extractor <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="https://github.com/toptstudio/Video-Frame-Extractor" rel="noopener noreferrer">Source code</a>
           </div>
         </article>
 
-        <article class="card">
-          <p class="card-label">Browser · Clipboard utility</p>
+        <article class="project-card">
+          <div class="card-top">
+            <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="4" width="13" height="16" rx="2"/><path d="M5 8H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-1M10 9h7M10 13h7"/></svg></span>
+            <span class="card-category">BROWSER · CLIPBOARD</span>
+          </div>
           <h3>CBI Unlimited Clipboard</h3>
           <p>
-            Move very large text files to your clipboard in manageable chunks. The tool includes
-            file editing, search and replace, and live previews for HTML, SVG and Android XML.
-            File handling stays in the browser.
+            Move very large text files to your clipboard in manageable chunks. CBI includes file
+            editing, search and replace, plus live previews for HTML, SVG and Android XML. File
+            handling takes place in the browser.
           </p>
           <div class="card-links">
-            <a href="https://cbi.toptstudio.xyz/">Open Clipboard Tool</a><a href="https://github.com/toptstudio/CBI-Unlimited-Clipboard#how-to-use">Usage guide</a>
-            <a href="https://github.com/toptstudio/CBI-Unlimited-Clipboard">Source code</a>
+            <a class="button button-primary" href="https://cbi.toptstudio.xyz/">Launch Clipboard Tool <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="https://github.com/toptstudio/CBI-Unlimited-Clipboard#how-to-use" rel="noopener noreferrer">Usage guide</a>
+            <a class="button button-secondary" href="https://github.com/toptstudio/CBI-Unlimited-Clipboard" rel="noopener noreferrer">Source</a>
           </div>
         </article>
       </div>
     </section>
 
-    <section id="about" aria-labelledby="about-title">
-      <div class="section-head">
-        <p class="eyebrow">How we build</p>
-        <h2 id="about-title">Transparent tools and clear data handling</h2>
-        <p class="section-intro">
-          Topt Studio focuses on small, useful software rather than accounts, feeds or unnecessary
-          features. Source repositories make it possible to inspect how each project works.
-        </p>
+    <section class="wrap content-section" id="approach" aria-labelledby="approach-title">
+      <div class="section-heading">
+        <div class="section-heading-copy">
+          <p class="eyebrow">The Topt Studio approach</p>
+          <h2 id="approach-title">Useful first. Transparent by design.</h2>
+          <p class="section-intro">
+            We aim to keep each project focused, explain how it works and make its source available.
+            Data handling and technical limits can differ by tool, so check the relevant project
+            documentation before use.
+          </p>
+        </div>
       </div>
-      <div class="about-grid">
-        <div class="about-panel">
-          <h3>Local-first where it fits</h3>
-          <p>
-            Several tools process files inside the browser or communicate with devices on your own
-            network. Network behavior differs by project, so each repository explains what the tool
-            accesses and what its limitations are.
-          </p>
-        </div>
-        <div class="about-panel">
-          <h3>Open source and inspectable</h3>
-          <p>
-            The source code, usage notes and issue trackers are published on GitHub. Check the
-            individual repository for its current license, requirements and release information.
-          </p>
-        </div>
+      <div class="values-grid">
+        <article class="value-card">
+          <span class="value-number">01 / FOCUSED</span>
+          <h3>One tool, one clear job</h3>
+          <p>Small utilities designed around practical tasks, without adding unnecessary complexity.</p>
+        </article>
+        <article class="value-card">
+          <span class="value-number">02 / INSPECTABLE</span>
+          <h3>Source code in the open</h3>
+          <p>Project repositories include source, instructions and issue trackers for transparent review.</p>
+        </article>
+        <article class="value-card">
+          <span class="value-number">03 / CONSIDERED</span>
+          <h3>Privacy-aware workflows</h3>
+          <p>Where supported, files are handled locally. Each project's documentation describes its network behaviour and limitations.</p>
+        </article>
       </div>
     </section>
 
-    <section id="faq" aria-labelledby="faq-title">
-      <div class="section-head">
-        <p class="eyebrow">Common questions</p>
-        <h2 id="faq-title">About Topt Studio tools</h2>
+    <section class="wrap content-section" id="faq" aria-labelledby="faq-title">
+      <div class="section-heading">
+        <div class="section-heading-copy">
+          <p class="eyebrow">Helpful details</p>
+          <h2 id="faq-title">Frequently asked questions.</h2>
+        </div>
       </div>
-      <div class="faq">
-        <div class="faq-item">
-          <h3>Are Topt Studio projects open source?</h3>
-          <p>
-            Yes. Project repositories are linked above. Each repository contains its own source,
-            instructions and license information.
-          </p>
-        </div>
-        <div class="faq-item">
-          <h3>Do the tools upload my files?</h3>
-          <p>
-            It depends on the tool. Video Frame Extractor and CBI process files locally in the
-            browser. LanScanner sends probes to selected local-network addresses. WebServer is
-            designed to make selected phone files available to other devices you authorize.
-            Review each project README before use.
-          </p>
-        </div>
-        <div class="faq-item">
-          <h3>Where can I view source code or get help?</h3>
-          <p>
-            Visit the <a href="https://github.com/toptstudio" target="_blank" rel="noopener noreferrer">Topt Studio GitHub profile</a>
-            to browse repositories, read documentation or open an issue for a specific project.
-          </p>
-        </div>
+      <div class="faq-list">
+        <details>
+          <summary>Are Topt Studio projects open source?</summary>
+          <p>Yes. The project repositories are linked on this page. Each repository contains its own source, instructions and license information.</p>
+        </details>
+        <details>
+          <summary>Do the tools upload my files?</summary>
+          <p>It depends on the tool. Video Frame Extractor and CBI process files locally in the browser. LanScanner sends probes to selected local-network addresses. WebServer is designed to make selected phone files available to devices you authorize. Review each project's README for details.</p>
+        </details>
+        <details>
+          <summary>Where can I find documentation or report a problem?</summary>
+          <p>Open the relevant project repository from its tool card. You can read the README, check the source code and use the repository's issue tracker.</p>
+        </details>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap footer-row">
-      <span>© 2026 Topt Studio. Open-source Android and browser utilities.</span>
-      <a href="https://github.com/toptstudio" target="_blank" rel="noopener noreferrer">Browse all repositories</a>
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 Topt Studio · Open-source Android and browser utilities.</span>
+      <div class="footer-links">
+        <a href="#projects">Explore tools</a>
+        <a href="https://github.com/toptstudio" rel="noopener noreferrer">GitHub</a>
+      </div>
     </div>
   </footer>
+
+  <div id="siteNotice" class="site-notice" role="status" aria-live="polite" hidden></div>
+
+  <script>
+    (function () {
+      "use strict";
+      const notice = document.getElementById("siteNotice");
+      let noticeTimer;
+
+      function showNotice(message) {
+        if (!notice) return;
+        notice.textContent = message;
+        notice.hidden = false;
+        window.clearTimeout(noticeTimer);
+        noticeTimer = window.setTimeout(function () {
+          notice.hidden = true;
+        }, 4200);
+      }
+
+      function isToptStudioHost(hostname) {
+        return hostname === "toptstudio.xyz" || hostname.endsWith(".toptstudio.xyz");
+      }
+
+      function isOfficialGitHub(url) {
+        return url.hostname === "github.com" &&
+          (url.pathname === "/toptstudio" || url.pathname.startsWith("/toptstudio/"));
+      }
+
+      // Prevent pop-under windows and scripted popup tabs.
+      try {
+        Object.defineProperty(window, "open", {
+          value: function () {
+            showNotice("Pop-up blocked. This homepage does not open advertising windows.");
+            return null;
+          },
+          configurable: false,
+          writable: false
+        });
+      } catch (error) {
+        try {
+          window.open = function () {
+            showNotice("Pop-up blocked. This homepage does not open advertising windows.");
+            return null;
+          };
+        } catch (ignored) {}
+      }
+
+      // Keep Topt Studio destinations working. Only direct, user-confirmed links to
+      // the official Topt Studio GitHub account are permitted off-site.
+      document.addEventListener("click", function (event) {
+        const link = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+        if (!link || event.defaultPrevented || event.button !== 0) return;
+
+        let destination;
+        try {
+          destination = new URL(link.href, window.location.href);
+        } catch (error) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          showNotice("This destination was blocked because its address is invalid.");
+          return;
+        }
+
+        if (destination.protocol !== "https:") {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          showNotice("Only secure HTTPS destinations are allowed.");
+          return;
+        }
+
+        if (isToptStudioHost(destination.hostname)) return;
+
+        event.preventDefault();
+        event.stopImmediatePropagation();
+
+        if (!event.isTrusted) {
+          showNotice("Automatic external navigation was blocked.");
+          return;
+        }
+
+        if (isOfficialGitHub(destination)) {
+          const approved = window.confirm(
+            "You are leaving Topt Studio to visit the official Topt Studio GitHub page. Continue?"
+          );
+          if (approved) window.location.assign(destination.href);
+          return;
+        }
+
+        showNotice("External website blocked. Only Topt Studio pages and confirmed official GitHub links are allowed.");
+      }, true);
+    }());
+  </script>
 </body>
 </html>
