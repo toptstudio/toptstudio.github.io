@@ -3,7 +3,7 @@ on:
   push:
     branches: [NORMAL]
     paths:
-      - "assets/branding/toptstudio-approved-master-256.webp"
+      - "assets/branding/toptstudio-approved-centered-master-512.webp"
       - "tools/generate_brand_icons.py"
       - ".github/workflows/generate-brand-icons.yml"
   workflow_dispatch:
