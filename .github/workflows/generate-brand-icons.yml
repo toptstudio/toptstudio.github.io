@@ -1,9 +1,9 @@
-name: Generate Topt Studio brand assets
+name: Generate Topt Studio brand icons
 on:
   push:
     branches: [NORMAL]
     paths:
-      - "assets/branding/toptstudio-logo-source-original-1024.png"
+      - "assets/branding/toptstudio-approved-centered-master-256.webp"
       - "tools/generate_brand_icons.py"
       - ".github/workflows/generate-brand-icons.yml"
   workflow_dispatch:
@@ -20,13 +20,13 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install --upgrade pillow
-      - name: Generate logo and icon assets from the original source
+      - name: Generate all icon sizes from the approved master
         run: python tools/generate_brand_icons.py
       - name: Commit generated assets
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add favicon.ico favicon.svg favicons/ assets/branding/
+          git add favicon.ico favicons/ assets/branding/
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Reposition original logo with consistent spacing"
+          git commit -m "Regenerate Topt Studio icon package from approved master"
           git push origin NORMAL
