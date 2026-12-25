@@ -470,24 +470,15 @@
       gap: 4px;
       margin-top: 2px;
     }
-    .footer-explore {
-      color: var(--accent);
-      font-weight: 650;
-      line-height: 1.45;
-      text-decoration: none;
-    }
-    .footer-explore:hover {
-      text-decoration: underline;
-      text-underline-offset: .25em;
-    }
     .footer-links {
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 2px;
+      flex-direction: row;
+      align-items: center;
+      gap: 16px;
       margin-top: 0;
     }
-    .footer-links a {
+    .footer-links a,
+    .footer-email {
       display: inline-flex;
       align-items: center;
       min-height: 0;
@@ -497,8 +488,8 @@
       line-height: 1.45;
       text-decoration: none;
     }
-    .footer-links a:hover {
-      color: var(--accent);
+    .footer-links a:hover,
+    .footer-email:hover {
       text-decoration: underline;
       text-underline-offset: .25em;
     }
@@ -811,11 +802,11 @@
       </div>
       <p class="footer-copyright">© 2026 Topt Studio</p>
       <div class="footer-bottom">
-        <a class="footer-explore" href="#projects">Explore tools</a>
         <div class="footer-links">
+          <a href="#projects">Explore tools</a>
           <a href="https://github.com/toptstudio" rel="noopener noreferrer">GitHub</a>
-          <a href="mailto:toptstudio@gmail.com">toptstudio@gmail.com</a>
         </div>
+        <a class="footer-email" href="mailto:toptstudio@gmail.com">toptstudio@gmail.com</a>
       </div>
     </div>
   </footer>
