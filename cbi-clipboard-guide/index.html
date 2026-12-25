@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Copy Large Text Files to Clipboard in Chunks | CBI Guide</title>
+  <meta name="description" content="Learn how to copy large text files to your clipboard in chunks with CBI. Edit text locally, search and replace content, and preview HTML, SVG and Android XML.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://toptstudio.xyz/cbi-clipboard-guide/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Topt Studio">
+  <meta property="og:title" content="Copy Large Text Files to Clipboard in Chunks | CBI Guide">
+  <meta property="og:description" content="A practical guide to chunked clipboard copying, browser editing and local previews with CBI.">
+  <meta property="og:url" content="https://toptstudio.xyz/cbi-clipboard-guide/">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"TechArticle",
+    "headline":"How to Copy Large Text Files to Clipboard with CBI",
+    "description":"A practical guide to chunked clipboard copying and local text-file editing in CBI.",
+    "mainEntityOfPage":"https://toptstudio.xyz/cbi-clipboard-guide/",
+    "author":{"@type":"Organization","name":"Topt Studio","url":"https://toptstudio.xyz/"},
+    "publisher":{"@type":"Organization","name":"Topt Studio","url":"https://toptstudio.xyz/"},
+    "about":{"@type":"SoftwareApplication","name":"CBI Unlimited Clipboard","url":"https://cbi.toptstudio.xyz/"},
+    "inLanguage":"en"
+  }
+  </script>
+  <style>
+    :root{color-scheme:light dark;--bg:#f6f8fc;--panel:#fff;--text:#152033;--muted:#536176;--border:#dce4ef;--accent:#087fc2}
+    @media(prefers-color-scheme:dark){:root{--bg:#0a0f1a;--panel:#111a29;--text:#edf4ff;--muted:#b0bfd3;--border:#28364a;--accent:#5cc5ff}}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
+    .wrap{width:min(100% - 32px,850px);margin:auto}
+    header{padding:22px 0;border-bottom:1px solid var(--border)}
+    a{color:var(--accent);text-underline-offset:3px}
+    header a,footer a,.links a{font-weight:650}
+    main{padding:46px 0 60px}
+    .eyebrow{color:var(--accent);font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+    h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.12;letter-spacing:-.045em;margin:9px 0 15px}
+    .lead{font-size:1.15rem;color:var(--muted)}
+    h2{font-size:1.45rem;line-height:1.25;margin:36px 0 10px}
+    h3{font-size:1.1rem;margin:23px 0 7px}
+    p,li{color:var(--muted)}
+    ol,ul{padding-left:25px}
+    li{padding-left:4px;margin:0 0 9px}
+    .panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:20px;margin:24px 0}
+    .links{display:flex;flex-wrap:wrap;gap:18px;margin-top:27px}
+    footer{border-top:1px solid var(--border);padding:24px 0 36px;color:var(--muted);font-size:.92rem}
+  </style>
+</head>
+<body>
+  <header><div class="wrap"><a href="https://toptstudio.xyz/">← Topt Studio home</a></div></header>
+  <main class="wrap">
+    <p class="eyebrow">CBI · Clipboard Interface</p>
+    <h1>How to Copy Large Text Files to Your Clipboard</h1>
+    <p class="lead">CBI Unlimited Clipboard is a browser-based tool for copying large text files in smaller chunks. It also lets you edit text, search and replace content, and preview HTML, SVG and Android XML files.</p>
+
+    <h2>Why copy a file in chunks?</h2>
+    <p>Very large clipboard writes can run into browser, operating-system or destination-app limits. CBI divides a file into chunks of approximately 999 KB. The on-screen progress bar and Next control guide you through the transfer one part at a time.</p>
+
+    <h2>How to copy a large text file with CBI</h2>
+    <ol>
+      <li>Open the <a href="https://cbi.toptstudio.xyz/">CBI clipboard interface</a> in a modern browser.</li>
+      <li>Select <strong>Add Files</strong> and choose a text file from your device, or drag the file into the interface.</li>
+      <li>Select the file in your library and press <strong>Copy</strong>.</li>
+      <li>Follow the chunk indicator. Paste the current part into your destination, then select <strong>Next</strong> to continue.</li>
+      <li>Repeat until the progress indicator shows that the transfer is complete.</li>
+    </ol>
+
+    <h2>Edit and preview files in your browser</h2>
+    <p>CBI includes View, Edit and Preview modes. Use the editor to change text, use search and replace to find specific content, and save your edits or download a copy. HTML, SVG and Android XML files can be opened in the visual preview. The paste buffer lets you paste text and replace or overwrite the selected file.</p>
+
+    <div class="panel">
+      <h2 style="margin-top:0">Privacy and offline use</h2>
+      <p>CBI reads and processes the selected file in your browser. It does not send file contents to a CBI upload service. The app shell can be cached after the first successful online visit, so the interface can reopen offline. Clipboard support still depends on your browser and may require a user gesture.</p>
+    </div>
+
+    <h2>Common questions</h2>
+    <h3>Does CBI upload my files?</h3>
+    <p>No. File reading, editing and previewing happen in the browser. CBI does not provide a server-side file-upload workflow.</p>
+    <h3>How large can a file be?</h3>
+    <p>CBI is designed for large text files, but there is no universal size guarantee. Available memory, browser limits, clipboard behavior and the app receiving the pasted text can all affect the transfer.</p>
+    <h3>Which formats can I preview?</h3>
+    <p>The preview supports HTML, SVG and Android XML. Other text files can still be viewed and edited as text.</p>
+    <h3>Can I use CBI without an internet connection?</h3>
+    <p>After the app shell has been cached during an online visit, the interface can reopen offline. Browser clipboard support and the destination app must still be available.</p>
+
+    <div class="links">
+      <a href="https://cbi.toptstudio.xyz/">Open CBI</a>
+      <a href="https://github.com/toptstudio/CBI-Unlimited-Clipboard">Source code and releases</a>
+      <a href="https://toptstudio.xyz/">More tools from Topt Studio</a>
+    </div>
+  </main>
+  <footer><div class="wrap">CBI Unlimited Clipboard is an open-source project by <a href="https://toptstudio.xyz/">Topt Studio</a>.</div></footer>
+</body>
+</html>
