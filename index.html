@@ -173,22 +173,6 @@
     .brand-copy { display: grid; line-height: 1.15; }
     .brand-copy strong { font-size: 1rem; letter-spacing: -.025em; }
     .brand-copy small { margin-top: 4px; color: var(--muted); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; }
-    .nav-links { display: flex; align-items: center; gap: 26px; }
-    .nav-links a {
-      color: var(--muted);
-      font-size: .88rem;
-      font-weight: 650;
-      text-decoration: none;
-      transition: color .18s ease;
-    }
-    .nav-links a:hover { color: var(--text); }
-    .nav-links .nav-github {
-      padding: 9px 15px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      color: var(--text);
-      background: rgba(255,255,255,.025);
-    }
 
     .hero {
       position: relative;
@@ -337,7 +321,6 @@
     .tool-row-copy { display: grid; min-width: 0; line-height: 1.25; }
     .tool-row-copy strong { font-size: .84rem; }
     .tool-row-copy small { margin-top: 5px; color: var(--muted); font-size: .73rem; }
-    .tool-row-arrow { margin-left: auto; color: #7f94b0; font-size: 1rem; }
 
     section.content-section { padding: 56px 0; }
     .section-heading {
@@ -478,9 +461,6 @@
     @media (max-width: 640px) {
       .wrap { width: min(100% - 30px, 1120px); }
       .topbar { min-height: 70px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 12px; padding: 13px 0; }
-      .nav-links { width: 100%; gap: 18px; overflow-x: auto; padding: 2px 0 4px; }
-      .nav-links a { flex: 0 0 auto; font-size: .82rem; }
-      .nav-links .nav-github { padding: 6px 11px; }
       .hero { padding: 54px 0 48px; gap: 34px; }
       h1 { font-size: clamp(2.65rem, 12vw, 4.1rem); }
       .hero-copy { font-size: .99rem; }
