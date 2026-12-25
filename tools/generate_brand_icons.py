@@ -3,7 +3,7 @@
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "assets/branding/toptstudio-approved-centered-master-512.webp"
+SOURCE = ROOT / "assets/branding/toptstudio-approved-centered-master-256.webp"
 FAVICONS = ROOT / "favicons"
 BRANDING = ROOT / "assets/branding"
 SIZES = (16, 32, 48, 96, 150, 180, 192, 256, 512, 1024)
@@ -19,8 +19,8 @@ def save_webp(image, path):
 def main():
     with Image.open(SOURCE) as source:
         master = source.convert("RGBA")
-    if master.size != (512, 512) or master.getchannel("A").getextrema()[0] != 0:
-        raise ValueError("Centered master must be 512x512 with transparency")
+    if master.size != (256, 256) or master.getchannel("A").getextrema()[0] != 0:
+        raise ValueError("Centered master must be 256x256 with transparency")
     images = {size: master.resize((size, size), Image.Resampling.LANCZOS) for size in SIZES}
 
     # Browser favicon PNG/WebP pairs.
