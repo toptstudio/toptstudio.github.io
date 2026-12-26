@@ -1,9 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://toptstudio.xyz/sitemap.xml
-Sitemap: https://vf.toptstudio.xyz/sitemap.xml
-Sitemap: https://cbi.toptstudio.xyz/sitemap.xml
-Sitemap: https://webserver.toptstudio.xyz/sitemap.xml
-Sitemap: https://lanscanner.toptstudio.xyz/sitemap.xml
 Sitemap: https://toptstudio.xyz/sitemap.txt
