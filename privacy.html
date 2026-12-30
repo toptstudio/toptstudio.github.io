@@ -27,7 +27,12 @@
     .panel{margin:28px 0;padding:20px 22px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
     ul{padding-left:1.35rem}
     li+li{margin-top:.45rem}
-    footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.9rem}
+    footer{border-top:1px solid rgba(123,160,205,.16);padding:24px 0 36px;background:rgba(5,10,19,.35);font-size:.875rem}
+    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .footer-home{display:inline-flex;align-items:center;min-height:24px;color:#c4d2e5;font-weight:500;line-height:1.45;text-decoration:none}
+    .footer-home:hover{color:var(--text);text-decoration:none}
+    .footer-copyright{margin:0;color:#a9bad2;font-size:.875rem;line-height:1.45;text-align:right;white-space:nowrap}
+    @media(max-width:480px){.footer-inner{gap:10px}.footer-copyright{margin-left:auto}}
     @media(prefers-reduced-motion:no-preference){a{transition:color .15s ease}}
   </style>
 </head>
@@ -84,6 +89,6 @@
     <h2>9. Contact</h2>
     <p>For questions about this policy or the Topt Studio website, email <a href="mailto:toptstudio@gmail.com">toptstudio@gmail.com</a>.</p>
   </main>
-  <footer><div class="wrap"><a href="https://toptstudio.xyz/">Topt Studio home</a> · © 2026 Topt Studio</div></footer>
+  <footer><div class="wrap footer-inner"><a class="footer-home" href="https://toptstudio.xyz/">Home</a><p class="footer-copyright">© 2026 Topt Studio</p></div></footer>
 </body>
 </html>
