@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://toptstudio.xyz/sitemap.txt
-Sitemap: https://toptstudio.xyz/sitemap.xml
+Sitemap: https://toptstudio.xyz/sitemap
