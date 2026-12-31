@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://toptstudio.xyz/</loc></url>
+  <url><loc>https://toptstudio.xyz/guides.html</loc></url>
+  <url><loc>https://toptstudio.xyz/about.html</loc></url>
+  <url><loc>https://toptstudio.xyz/contact.html</loc></url>
   <url><loc>https://toptstudio.xyz/privacy.html</loc></url>
 </urlset>
