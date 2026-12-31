@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn about Topt Studio, its open-source Android and browser utilities, development approach and project documentation.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://toptstudio.xyz/about.html">
+  <meta name="theme-color" content="#080e1b">
+  <title>About Topt Studio</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080e1b;--panel:#101a2d;--text:#f3f7ff;--muted:#b8c6da;--line:#263752;--accent:#72d7ff}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0,rgba(43,117,207,.18),transparent 34rem),var(--bg);color:var(--text);font:16px/1.7 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:var(--accent);text-underline-offset:4px}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+    .wrap{width:min(900px,calc(100% - 36px));margin-inline:auto}header{position:sticky;top:0;z-index:5;border-bottom:1px solid rgba(123,160,205,.18);background:rgba(8,14,27,.94);backdrop-filter:blur(14px)}
+    .topbar{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{color:var(--text);font-weight:800;text-decoration:none}
+    nav,.footer-links{display:flex;flex-wrap:wrap;gap:10px 20px}nav a{color:var(--muted);font-size:.85rem;font-weight:700;text-decoration:none}nav a[aria-current]{color:var(--text)}
+    main{padding:58px 0 76px}.eyebrow{margin:0 0 12px;color:var(--accent);font-size:.75rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+    h1{margin:0;font-size:clamp(2.3rem,6vw,4rem);line-height:1.08;letter-spacing:-.045em}h2{margin:36px 0 8px;font-size:1.45rem;line-height:1.25}
+    p,li{color:var(--muted)}.lead{font-size:1.1rem;max-width:780px}ul{padding-left:22px}li+li{margin-top:8px}
+    footer{border-top:1px solid rgba(123,160,205,.18);background:rgba(5,10,19,.35)}.footer-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:24px 0 30px;color:var(--muted);font-size:.88rem}.footer-links a{color:var(--muted)}
+    @media(max-width:600px){.topbar{align-items:flex-start;flex-direction:column;justify-content:center;padding:12px 0;gap:8px}main{padding-top:42px}}
+  </style>
+</head>
+<body>
+  <header><div class="wrap topbar"><a class="brand" href="/">Topt Studio</a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/guides.html">Guides</a><a href="/about.html" aria-current="page">About</a><a href="/contact.html">Contact</a></nav></div></header>
+  <main class="wrap">
+    <p class="eyebrow">Independent software studio</p>
+    <h1>About Topt Studio</h1>
+    <p class="lead">Topt Studio publishes focused software utilities for Android and the web. The projects are built around practical tasks: sharing files from a phone, checking local network reachability, extracting still images from video, and working with large text files in a browser.</p>
+    <h2>What the projects are designed to do</h2>
+    <p>Each tool has a defined job and a different set of technical requirements. WebServer runs on Android and makes a selected folder available to connected devices. LanScanner uses browser requests to check selected local IPv4 addresses. Video Frame Extractor uses browser video and canvas features to create still images. CBI Unlimited Clipboard helps users view, edit and copy text files in sequential clipboard chunks.</p>
+    <p>The tools are not interchangeable, and they do not all work in the same way. Browser permissions, device resources, network settings, supported codecs and operating-system features can affect the result. The <a href="/guides.html">tool guides</a> explain the relevant steps and limitations before use.</p>
+    <h2>Source and documentation</h2>
+    <p>Project source code and issue trackers are published on GitHub. Visitors can inspect the implementation, read setup instructions, report reproducible problems and review the license information in each repository. Project-specific documentation is the best source for release notes and current technical details.</p>
+    <ul>
+      <li><a href="https://github.com/toptstudio/WebServer-Android">WebServer for Android source</a></li>
+      <li><a href="https://github.com/toptstudio/LanScanner">LanScanner source</a></li>
+      <li><a href="https://github.com/toptstudio/Video-Frame-Extractor">Video Frame Extractor source</a></li>
+      <li><a href="https://github.com/toptstudio/CBI-Unlimited-Clipboard">CBI Unlimited Clipboard source</a></li>
+    </ul>
+    <h2>Privacy and limitations</h2>
+    <p>Some tools process selected files or scan results locally in the browser; WebServer operates on the Android device and network connections you configure. Local processing does not eliminate normal website requests to hosting providers or third-party services. Read the privacy notice on each project site to understand the services that page loads and the information those services may process.</p>
+    <p>Topt Studio aims to describe practical limits rather than promise that a tool works in every browser, network or device configuration. Use network tools only on networks you own or have permission to check, and share files only with people you intend to reach.</p>
+    <h2>Contact</h2>
+    <p>For questions, support or privacy requests, use the <a href="/contact.html">Contact page</a> or email <a href="mailto:toptstudio@gmail.com">toptstudio@gmail.com</a>.</p>
+  </main>
+  <footer><div class="wrap footer-inner"><span>© 2026 Topt Studio</span><div class="footer-links"><a href="/">Home</a><a href="/guides.html">Guides</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></div></div></footer>
+</body>
+</html>
