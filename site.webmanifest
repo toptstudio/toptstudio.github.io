@@ -8,10 +8,22 @@
   "theme_color": "#080e1b",
   "icons": [
     {
-      "src": "/assets/branding/toptstudio-icon-dark.svg?v=20270102",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/favicons/icon-192x192.png?v=20270102",
+      "sizes": "192x192",
+      "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "/favicons/icon-512x512.png?v=20270102",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicons/icon-512-maskable.png?v=20270102",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
